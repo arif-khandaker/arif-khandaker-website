@@ -1297,7 +1297,7 @@ const orderButton = (i, label = "WhatsApp-এ অর্ডার") => BOOKS[i] &
 const hasSynopsis = (b) => Array.isArray(b.synopsis) && b.synopsis.some(isFilled);
 const synopsisButton = (i) => hasSynopsis(BOOKS[i])
   ? `<button type="button" class="synopsis-box" data-open="synopsis" data-index="${i}"><span class="syn-label"><i class="syn-dot"></i>সারসংক্ষেপ</span><span class="syn-go">পড়ুন ›</span></button>` : "";
-const sampleButton = (i) => hasSample(BOOKS[i])
+const sampleButton = (i) => (hasSample(BOOKS[i]) || (window.bjReader && window.bjReader.has(BOOKS[i].slug)))
   ? `<button class="btn btn-outline-gold" data-open="sample" data-index="${i}">একটু পড়ে দেখুন</button>` : "";
 
 function renderBooks() {
@@ -1651,7 +1651,7 @@ function openItem(type, index) {
       kicker: b.genre,
       title: b.title,
       meta: [b.publisher, b.year, b.pages && `${b.pages} পৃষ্ঠা`, b.price].filter(Boolean).join(" · "),
-      bodyHtml: isFilled(b.summary) ? `<p>${esc(b.summary)}</p>` : "",
+      bodyHtml: ((window.bjReader && b.cover && window.bjReader.has(b.slug)) ? `<div class="bj-mcover bj-has" data-bj-read="${esc(b.slug)}" role="button" tabindex="0" aria-label="${esc(b.title)} — একটু পড়ে দেখুন"><img src="${esc(b.cover)}" alt="${esc(b.title)} — প্রচ্ছদ"><span class="bj-tab"><i>↗</i><b>একটু পড়ে দেখুন</b></span></div>` : "") + (isFilled(b.summary) ? `<p>${esc(b.summary)}</p>` : ""),
       actionsHtml: (cartButton(index) ? cartButton(index) + waOutline(index) : orderButton(index, "WhatsApp-এ অর্ডার করুন")) + sampleButton(index) + reviewsButton(b) + copyLinkButton(b) + synopsisButton(index),
     });
     setBookHash(b);
@@ -1680,6 +1680,7 @@ function openItem(type, index) {
     setBookHash(b);
   } else if (type === "sample") {
     const b = BOOKS[index];
+    if (b && window.bjReader && window.bjReader.has(b.slug)) { window.bjReader.open(b.slug); return; }
     if (!b || !hasSample(b)) return;
     openModal({
       kicker: "একটু পড়ে দেখুন",
