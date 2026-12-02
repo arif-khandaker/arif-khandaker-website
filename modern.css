@@ -120,3 +120,4 @@ mark,.ink,.is-visible .ink,.ink.is-visible{background:none!important;box-shadow:
 .ih-bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 0 10px var(--a);transform-origin:left;animation:ihLeft 3s linear forwards}
 @keyframes ihLeft{to{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){.install-headline *,.install-headline::after{animation:none!important}.ih-txt{clip-path:none}.ih-go{opacity:.9}}
+.hb{transition:transform .6s cubic-bezier(.2,.7,.2,1),left .6s cubic-bezier(.2,.7,.2,1),right .6s cubic-bezier(.2,.7,.2,1),top .6s cubic-bezier(.2,.7,.2,1),width .6s cubic-bezier(.2,.7,.2,1),opacity .6s}
