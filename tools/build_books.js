@@ -15,6 +15,7 @@ function grab(name) {
 const BOOKS = grab("BOOKS");
 const EBOOKS = grab("EBOOKS");
 const SETS = grab("SETS");
+const SAMPLES = new Set(Object.keys((() => { global.window = {}; require(path.join(root, "sample-data.js")); return global.window.BJ_SAMPLES; })()));
 const AUTHOR = "আরিফ খন্দকার";
 const SITE = "https://arifkhandaker.com";
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -182,6 +183,7 @@ ${reviewSection(b)}
 <footer>© ${AUTHOR}। সর্বস্বত্ব সংরক্ষিত। · <a href="/">arifkhandaker.com</a> · <a href="/?from=books#books">বই জংশন (Boi Junction)</a></footer>
 <script src="/firebase-config.js?v=20261031a"></script>
 <script src="/reviews.js?v=20261031a"></script>
+${SAMPLES.has(b.slug) ? `<script src="/sample-data.js?v=20261202v"></script><script src="/reader.js?v=20261202v"></script>` : ""}
 <script>
 document.getElementById("copy").addEventListener("click",function(){var b=this,u=location.href;function ok(){b.textContent="লিংক কপি হয়েছে ✓";setTimeout(function(){b.textContent="লিংক কপি করুন"},2200)}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,function(){prompt("লিংক:",u)})}else{prompt("লিংক:",u)}});
