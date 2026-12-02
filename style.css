@@ -1907,3 +1907,13 @@ html.books-first .bj-brand{display:flex;flex-direction:column;align-items:center
 /* বইয়ের মডালে শিরোনাম গাঢ় রঙে (গাঢ় সেকশনের h3 রঙ যেন না আসে) ও বোতাম বই জংশনের মতো পুরো প্রস্থে */
 .modal:not(.is-image):not(.is-paper):not(.is-gold) .modal-title{color:var(--ink)}
 .modal-actions:has(.rk) .btn{flex:1 1 100%}
+
+/* বইয়ের মডাল: বই জংশনের মতো সাদা পটভূমি ও নীল রঙ */
+.modal:has(.rk) .modal-panel{background:#fff;color:#1b1f2a;border-top-color:#2f5db0}
+.modal:has(.rk) .modal-kicker{color:#2f5db0}
+.modal:has(.rk) .modal-meta{color:#5b6270;border-bottom-color:#e3e6ec}
+.modal:has(.rk) .modal-close{color:#1b1f2a}
+.modal:has(.rk) .modal-actions .btn-gold{background:#2f5db0;border-color:#2f5db0;color:#fff}
+.modal:has(.rk) .modal-actions .btn-gold:hover{background:#244a8e;border-color:#244a8e;color:#fff}
+.modal:has(.rk) .modal-actions .btn-outline-gold{background:#fff;color:#2f5db0 !important;border-color:#2f5db0 !important}
+.modal:has(.rk) .modal-actions .btn-outline-gold:hover{background:#eef3fb}
