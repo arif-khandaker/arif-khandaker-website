@@ -1903,3 +1903,7 @@ html.books-first .bj-brand{display:flex;flex-direction:column;align-items:center
 .set-dots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:rgba(201,164,92,.35);cursor:pointer;transition:width .25s,background .25s}
 .set-dots button.is-on{width:26px;border-radius:999px;background:var(--gold,#c9a45c)}
 @media (prefers-reduced-motion:reduce){.set-slider>.set-card{transition:none}}
+
+/* বইয়ের মডালে শিরোনাম গাঢ় রঙে (গাঢ় সেকশনের h3 রঙ যেন না আসে) ও বোতাম বই জংশনের মতো পুরো প্রস্থে */
+.modal:not(.is-image):not(.is-paper):not(.is-gold) .modal-title{color:var(--ink)}
+.modal-actions:has(.rk) .btn{flex:1 1 100%}
