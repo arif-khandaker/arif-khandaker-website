@@ -1894,3 +1894,12 @@ html.books-first .bj-brand{display:flex;flex-direction:column;align-items:center
 .ak-alert{position:fixed;left:12px;right:12px;top:10px;z-index:9999;padding:6px;border-radius:12px;background:#c9a45c;color:#1a1508;font-weight:600;font-size:15.5px;line-height:1.5;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.5)}
 .ak-alert a{display:block;padding:8px 10px;color:inherit;text-decoration:none}
 .ak-alert[hidden]{display:none}
+
+/* কম্বো সেট: একটার পর একটা নিজে নিজে বদলায় (সব কার্ড এক ঘরে ওপর-নিচে, একটাই দেখা যায়) */
+.set-slider{display:grid}
+.set-slider>.set-card{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s}
+.set-slider>.set-card.is-on{opacity:1;visibility:visible}
+.set-dots{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.set-dots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:rgba(201,164,92,.35);cursor:pointer;transition:width .25s,background .25s}
+.set-dots button.is-on{width:26px;border-radius:999px;background:var(--gold,#c9a45c)}
+@media (prefers-reduced-motion:reduce){.set-slider>.set-card{transition:none}}
