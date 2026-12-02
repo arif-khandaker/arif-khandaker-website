@@ -121,3 +121,6 @@ mark,.ink,.is-visible .ink,.ink.is-visible{background:none!important;box-shadow:
 @keyframes ihLeft{to{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){.install-headline *,.install-headline::after{animation:none!important}.ih-txt{clip-path:none}.ih-go{opacity:.9}}
 .hb{transition:transform .6s cubic-bezier(.2,.7,.2,1),left .6s cubic-bezier(.2,.7,.2,1),right .6s cubic-bezier(.2,.7,.2,1),top .6s cubic-bezier(.2,.7,.2,1),width .6s cubic-bezier(.2,.7,.2,1),opacity .6s}
+
+.hero-pre{display:inline-flex;align-items:center;gap:9px;margin:0 0 14px;padding:8px 16px;border-radius:999px;background:linear-gradient(90deg,#b3121d,#e0303b);color:#fff;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 6px 18px -6px rgba(212,31,43,.7)}
+.hero-pre i{width:9px;height:9px;border-radius:50%;background:#fff;animation:hpre 1.2s infinite}@keyframes hpre{50%{opacity:.25}}
