@@ -2183,7 +2183,19 @@ function toggleMenu(force) {
 }
 
 menuBtn.addEventListener("click", () => toggleMenu());
-$$(".site-nav a").forEach((a) => a.addEventListener("click", () => toggleMenu(false)));
+/* মেনু বন্ধ হওয়ার পর স্ক্রল করা হয়: no-scroll থাকা অবস্থায় ফোনে অ্যাঙ্কর স্ক্রল হারিয়ে যেত */
+$$(".site-nav a").forEach((a) => a.addEventListener("click", (e) => {
+  const id = (a.getAttribute("href") || "").replace(/^#/, "");
+  const target = id && document.getElementById(id);
+  const wasOpen = document.body.classList.contains("menu-open");
+  toggleMenu(false);
+  if (!target || !wasOpen) return;
+  e.preventDefault();
+  setTimeout(() => {
+    target.scrollIntoView({ behavior: "auto", block: "start" });
+    try { history.replaceState(null, "", "#" + id); } catch (err) {}
+  }, 80);
+}));
 
 /* ---------- স্ক্রল করলে হেডার ---------- */
 const header = $("#site-header");
