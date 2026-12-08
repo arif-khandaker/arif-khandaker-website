@@ -1353,21 +1353,14 @@ function renderBooks() {
     </div>
     <div class="reveal">
       <span class="featured-label">নির্বাচিত বই</span>
-      <h3>${esc(b.title)}</h3>
-      <p class="featured-genre">${esc(b.genre)}</p>
-      ${isFilled(b.summary) ? `<p class="featured-summary">${esc(b.summary)}</p>` : ""}
-      ${canBuy(b) ? signedBadge() : ""}
-      <dl class="book-details">
-        <div><dt>প্রকাশনী</dt><dd>${esc(b.publisher)}</dd></div>
-        <div><dt>প্রকাশকাল</dt><dd>${esc(b.year)}</dd></div>
-        <div><dt>মূল্য</dt><dd>${esc(b.price)}</dd></div>
-        ${b.pages ? `<div><dt>পৃষ্ঠা</dt><dd>${esc(b.pages)}</dd></div>` : ""}
-      </dl>
+      <h3>${b.slug ? `<a href="/b/${esc(b.slug)}/" style="color:inherit;text-decoration:none">${esc(b.title)}</a>` : esc(b.title)}</h3>
+      <p class="book-author">আরিফ খন্দকার</p>
+      <p class="book-rate" data-rate-slug="${esc(b.slug || "")}"><span class="stars" aria-hidden="true">★★★★★</span> <span class="rate-n">(০)</span></p>
+      <p class="book-stock ${b.out ? "is-out" : b.preorder ? "is-pre" : "is-in"}">${b.out ? "স্টকে নেই" : b.preorder ? "প্রি অর্ডার চলছে" : "স্টকে আছে"}</p>
+      ${isFilled(b.price) ? `<p class="book-price">${esc(b.price)}</p>` : ""}
       <div class="book-actions">
-        ${cartButton(0) ? cartButton(0) + waOutline(0) : orderButton(0)}
-        ${sampleButton(0)}
+        ${cartButton(0) || orderButton(0)}
       </div>
-      ${synopsisButton(0)}
     </div>`;
 
   grid.innerHTML = BOOKS.slice(1).map((book, n) => {
