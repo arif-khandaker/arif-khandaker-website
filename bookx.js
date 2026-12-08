@@ -85,7 +85,7 @@
     var act = $("main .actions");
     if (act) {
       var box = document.createElement("div"); box.className = "dv";
-      box.innerHTML = '<h3>🚚 সম্ভাব্য ডেলিভারি</h3><div class="r"><span>ঢাকার ভেতরে</span><b id="dv-in"></b></div><div class="r"><span>ঢাকার বাইরে</span><b id="dv-out"></b></div><p class="ch">আনুমানিক শিপিং চার্জ মাত্র ৭৫ টাকা</p><p>পেমেন্ট: বিকাশ, নগদ, রকেট। অর্ডারের পর পাওয়া নম্বর দিয়ে যেকোনো সময় অর্ডার ট্র্যাক করতে পারবেন।</p>';
+      box.innerHTML = '<h3>🚚 সম্ভাব্য ডেলিভারি</h3><div class="r"><span>ঢাকার ভেতরে</span><b id="dv-in"></b></div><div class="r"><span>ঢাকার বাইরে</span><b id="dv-out"></b></div><p class="ch">ডেলিভারি চার্জ সারা দেশে ৭৫ টাকা</p><p>বিকাশ, নগদ বা রকেটে ৭৫ টাকা পাঠিয়ে লেনদেন আইডি (TrxID) দিলেই অর্ডার নিশ্চিত হবে।</p>';
       act.insertAdjacentElement("afterend", box);
       var M = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"], D = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
       var now = new Date(Date.now() + 6 * 3600000);
@@ -123,7 +123,7 @@
     var draw = function () {
       list.slice(shown, shown + step).forEach(function (b) {
         var c = document.createElement("div"); c.className = "wc";
-        c.innerHTML = '<a href="/b/' + b[0] + '/"><img src="' + b[2] + '" alt="' + esc(b[1]) + '" loading="lazy"><b>' + esc(b[1]) + '</b></a><div class="au">আরিফ খন্দকার</div><div class="ws" aria-label="রেটিং">☆☆☆☆☆</div><div class="stk">Product in stock</div><div class="pr">৳ ' + b[3] + '</div><button type="button">Add to Cart</button>';
+        c.innerHTML = '<a href="/b/' + b[0] + '/"><img src="' + b[2] + '" alt="' + esc(b[1]) + '" loading="lazy"><b>' + esc(b[1]) + '</b></a><div class="au">আরিফ খন্দকার</div><div class="ws" aria-label="রেটিং">☆☆☆☆☆</div><div class="stk">স্টকে আছে</div><div class="pr">৳ ' + b[3] + '</div><button type="button">কার্টে যোগ করুন</button>';
         $("button", c).addEventListener("click", function () { addCart(b[0], b[1]); });
         grid.appendChild(c);
       });
