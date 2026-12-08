@@ -34,7 +34,7 @@
       + '<a class="ic" href="#reviews" aria-label="লগইন">' + I('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>') + "</a>"
       + '<a class="ic" href="/?cart=1" aria-label="কার্ট">' + I('<path d="M3 4h2l2.4 10.5a1 1 0 001 .8h8.7a1 1 0 001-.8L20 8H6"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>') + '<i id="cart-n" hidden></i></a></nav>';
     var mn = document.createElement("div"); mn.className = "mn"; mn.hidden = true;
-    mn.innerHTML = '<div class="mn-box"><button type="button" class="mn-x" aria-label="বন্ধ">✕</button><a href="/">হোম</a><a href="/?from=books#books">সব বই</a><a href="/#writings">গল্প ও কবিতা</a><a href="/#biography">জীবনী</a><a href="/#contact">যোগাযোগ</a><a href="https://krishnochura.com" rel="noopener">কৃষ্ণচূড়া থেকে কিনুন ↗</a></div>';
+    mn.innerHTML = '<div class="mn-box"><button type="button" class="mn-x" aria-label="বন্ধ">✕</button><a href="/">হোম</a><a href="/?from=books#books">সব বই</a><a href="/#writings">গল্প ও কবিতা</a><a href="/#biography">জীবনী</a><a href="/#contact">যোগাযোগ</a><a href="https://krishnochura.com" rel="noopener">কৃষ্ণচূড়া থেকে কিনুন ↗</a><a href="https://boijunction.com" rel="noopener">বই জংশন থেকে কিনুন ↗</a></div>';
     document.body.appendChild(mn);
     $("#mn-open").addEventListener("click", function () { mn.hidden = false; });
     mn.addEventListener("click", function (e) { if (e.target === mn || e.target.className === "mn-x" || e.target.tagName === "A") mn.hidden = true; });
