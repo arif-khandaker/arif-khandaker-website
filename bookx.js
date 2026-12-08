@@ -6,7 +6,7 @@
   var BN = "০১২৩৪৫৬৭৮৯";
   var bn = function (n) { return String(n).replace(/\d/g, function (d) { return BN[d]; }); };
   var CSS = ""
-    + ".top{padding:10px 12px!important}.top .ic{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;background:none;color:#e2c98f;cursor:pointer;border-radius:50%;padding:0;text-decoration:none}"
+    + ".top{position:sticky;top:0;z-index:900;background:#0e0d0b;padding:10px 12px!important}.top .ic{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;background:none;color:#e2c98f;cursor:pointer;border-radius:50%;padding:0;text-decoration:none}"
     + ".top .tools{display:flex;gap:2px;align-items:center}"
     + ".top .ic i{position:absolute;top:2px;right:0;min-width:17px;height:17px;border-radius:9px;background:#c9a45c;color:#1a1508;font:600 11px/17px \"AK Sans\",sans-serif;text-align:center;font-style:normal;padding:0 4px}"
     + ".mn{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50}.mn[hidden]{display:none}"
