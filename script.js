@@ -2788,6 +2788,7 @@ if (yearEl) yearEl.textContent = toBn(new Date().getFullYear());
     requestAnimationFrame(() => bar.classList.add("open"));
     if (window.akTrack) akTrack("install_banner_shown");
     const close = (remember) => { if (remember) { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} } bar.classList.remove("open"); setTimeout(() => bar.remove(), 400); };
+    setTimeout(() => close(false), 6000);
     $(".install-x", bar).addEventListener("click", () => close(true));
     $(".install-go", bar).addEventListener("click", async () => {
       if (!deferred) return close(false);
