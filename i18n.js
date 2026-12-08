@@ -6,7 +6,7 @@
     [".hdr-cta", "Buy books"],
     ["[data-i=eyebrow]", "Poet &amp; Novelist"],
     ["[data-i=tagline]", "From the soft light of poetry to the dark alleys of thrillers, from the long road of the novel to the unknown skies of science fiction — stories speak for people."],
-    ["[data-i=btn_books]", "Published books"], ["[data-i=btn_contact]", "Get in touch"],
+    ["[data-i=btn_books]", "Published books"], ["[data-i=btn_buy_kc]", "Buy books — Krishnochura ↗"], ["[data-i=btn_contact]", "Get in touch"],
     ["[data-i=badge_new]", "New"], ["[data-i=card_sub]", "Thriller novel · BDT 1,400"], ["[data-i=card_order]", "Order"],
     [".stats .stat:nth-child(1) .stat-label", "Published books"],
     [".stats .stat:nth-child(2) .stat-label", "Books at one book fair<br><small>2025</small>"],
