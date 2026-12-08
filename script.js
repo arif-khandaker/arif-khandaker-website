@@ -1320,6 +1320,25 @@ const synopsisButton = (i) => hasSynopsis(BOOKS[i])
 const sampleButton = (i) => (hasSample(BOOKS[i]) || (window.bjReader && window.bjReader.has(BOOKS[i].slug)))
   ? `<button class="btn btn-outline-gold" data-open="sample" data-index="${i}">একটু পড়ে দেখুন</button>` : "";
 
+async function loadCardRatings() {
+  try {
+    const cfg = window.AK_FIREBASE; if (!cfg) return;
+    const B = "https://www.gstatic.com/firebasejs/10.12.2/";
+    const [app, fs] = await Promise.all([import(B + "firebase-app.js"), import(B + "firebase-firestore.js")]);
+    const db = fs.getFirestore(app.getApps().length ? app.getApp() : app.initializeApp(cfg));
+    const snap = await fs.getDocs(fs.query(fs.collection(db, "reviews"), fs.where("status", "==", "approved"), fs.limit(500)));
+    const agg = {};
+    snap.docs.forEach((d) => { const x = d.data(); if (x.kind === "author" || !(x.rating > 0)) return; (agg[x.slug] = agg[x.slug] || []).push(x.rating); });
+    const bn = (n) => String(n).replace(/\d/g, (c) => "০১২৩৪৫৬৭৮৯"[c]);
+    document.querySelectorAll("[data-rate-slug]").forEach((el) => {
+      const r = agg[el.dataset.rateSlug]; if (!r || !r.length) return;
+      const avg = r.reduce((a, b) => a + b, 0) / r.length;
+      el.querySelector(".stars").style.setProperty("--fill", (avg / 5 * 100).toFixed(0) + "%");
+      el.querySelector(".rate-n").textContent = "(" + bn(r.length) + ")";
+    });
+  } catch (e) { /* রিভিউ না এলে খালি তারাই থাকবে */ }
+}
+
 function renderBooks() {
   const featured = $("#featured-book");
   const grid = $("#book-grid");
@@ -1358,18 +1377,17 @@ function renderBooks() {
       ${book.slug ? `<a class="book-cover" href="/b/${esc(book.slug)}/" aria-label="${esc(book.title)} — বিস্তারিত">` : `<button class="book-cover" data-open="book" data-index="${i}" aria-label="${esc(book.title)} — বিস্তারিত">`}
         ${coverMarkup(book)}${coverBadge(book)}${book.out ? '<span class="cover-out">স্টক আউট</span>' : ""}
       ${book.slug ? "</a>" : "</button>"}
-      <p class="book-genre">${esc(book.genre)}</p>
-      <h3 class="book-title">${esc(book.title)}</h3>
-      <p class="book-meta">${[book.publisher, book.year].filter(isFilled).map(esc).concat(isFilled(book.price) ? [`<span class="price">${esc(book.price)}</span>`] : []).join(" · ")}</p>
-      ${canBuy(book) ? signedBadge() : ""}
+      <h3 class="book-title">${book.slug ? `<a href="/b/${esc(book.slug)}/">${esc(book.title)}</a>` : esc(book.title)}</h3>
+      <p class="book-author">আরিফ খন্দকার</p>
+      <p class="book-rate" data-rate-slug="${esc(book.slug || "")}"><span class="stars" aria-hidden="true">★★★★★</span> <span class="rate-n">(০)</span></p>
+      <p class="book-stock ${book.out ? "is-out" : book.preorder ? "is-pre" : "is-in"}">${book.out ? "স্টকে নেই" : book.preorder ? "প্রি অর্ডার চলছে" : "স্টকে আছে"}</p>
+      ${isFilled(book.price) ? `<p class="book-price">${esc(book.price)}</p>` : ""}
       <div class="book-actions">
         ${cartButton(i) || orderButton(i, "অর্ডার করুন")}
-        ${sampleButton(i)}
-        ${book.slug ? `<a class="btn btn-outline-gold" href="/b/${esc(book.slug)}/">বিস্তারিত</a>` : `<button class="btn btn-outline-gold" data-open="book" data-index="${i}">বিস্তারিত</button>`}
       </div>
-      ${synopsisButton(i)}
     </article>`;
   }).join("");
+  loadCardRatings();
 }
 
 

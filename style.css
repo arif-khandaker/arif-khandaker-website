@@ -1922,3 +1922,16 @@ html.books-first .bj-brand{display:flex;flex-direction:column;align-items:center
 .cover-badge.cover-pre{background:#d41f2b;color:#fff;left:0;right:auto;padding:6px 16px 6px 14px;border-radius:0 999px 999px 0;box-shadow:0 2px 8px rgba(0,0,0,.45)}
 .rk-pre{display:flex;gap:10px;align-items:center;margin:12px 0 16px;padding:10px 12px;border:1.5px solid #d41f2b;border-radius:12px;background:rgba(212,31,43,.08);color:#d41f2b;font-weight:700;font-size:15px;line-height:1.5}
 .rk-pre i{flex:0 0 10px;width:10px;height:10px;border-radius:50%;background:#d41f2b;animation:rkpre 1.2s infinite}@keyframes rkpre{50%{opacity:.25}}
+
+/* হোমপাতার বইয়ের কার্ড: রকমারির মতো সাজানো */
+.book .book-title{font-size:18px;line-height:1.35;margin:2px 0 2px}
+.book .book-title a{color:inherit;text-decoration:none}
+.book .book-title a:hover{color:var(--gold-soft)}
+.book .book-author{font-size:14px;color:var(--muted-dark);margin:0 0 6px}
+.book .book-stock{font-size:13px;font-weight:700;margin:0 0 4px;color:#5ec27a}
+.book .book-stock.is-pre{color:#e0a63c}
+.book .book-stock.is-out{color:#e5736b}
+.book .book-price{font-size:24px;font-weight:700;color:var(--gold-soft);margin:0 0 2px;line-height:1.2}
+.book .book-rate{display:flex;align-items:center;gap:6px;margin:0 0 4px;font-size:13px;color:var(--muted-dark)}
+.book .book-rate .stars{--fill:0%;font-size:16px;letter-spacing:1px;background:linear-gradient(90deg,#f5a623 var(--fill),#4a4a4a var(--fill));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.book .book-price{margin-bottom:12px}
