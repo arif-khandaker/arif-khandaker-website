@@ -926,7 +926,7 @@ const EBOOKS = [
 
 
 /* ---------- ৪ক. সম্পূর্ণ গ্রন্থতালিকা ----------
-   ebook: true লিখলে বইটি "ইবুক" হিসেবে দেখাবে। out: true লিখলে "স্টক আউট" লেখা দেখাবে।
+   ebook: true লিখলে বইটি "ইবুক" হিসেবে দেখাবে। out: true লিখলে "স্টকে নেই" লেখা দেখাবে।
    নতুন বই যোগ করতে একটি লাইন কপি করে নাম ও ধরন বদলান। */
 const BOOK_LIST = [
   { title: "মেঘমালা", genre: "কাব্যগ্রন্থ", ebook: false, out: true },
@@ -987,7 +987,7 @@ const BOOK_LIST = [
   { title: "যে নদী ফেরে না", genre: "গল্পগ্রন্থ", ebook: true },
 ];
 
-/* স্টকে থাকা বই আগে (বেশি দামের বই সবার আগে), স্টক আউট বই সবার নিচে। */
+/* স্টকে থাকা বই আগে (বেশি দামের বই সবার আগে), স্টকে নেই বই সবার নিচে। */
 (function sortByStock() {
   const bn = "০১২৩৪৫৬৭৮৯";
   const num = (p) => Number(String(p || "").replace(/[০-৯]/g, (d) => bn.indexOf(d)).replace(/[^\d]/g, "")) || 0;
@@ -1312,7 +1312,7 @@ const isNewBook = (b) => Boolean(b && (b.preorder || (b.year && String(b.year).i
 const coverBadge = (b) => (b && b.preorder ? '<span class="cover-badge cover-pre">প্রি অর্ডার চলছে</span>' : isNewBook(b) ? '<span class="cover-badge">নতুন</span>' : "");
 
 const orderButton = (i, label = "WhatsApp-এ অর্ডার") => BOOKS[i] && BOOKS[i].out
-  ? `<span class="btn btn-out" aria-disabled="true">স্টক আউট</span>` :
+  ? `<span class="btn btn-out" aria-disabled="true">স্টকে নেই</span>` :
   `<a href="#" class="btn btn-gold" data-wa="book" data-index="${i}">${ICONS.whatsapp} ${label}</a>`;
 const hasSynopsis = (b) => Array.isArray(b.synopsis) && b.synopsis.some(isFilled);
 const synopsisButton = (i) => hasSynopsis(BOOKS[i])
@@ -1368,7 +1368,7 @@ function renderBooks() {
     return `
     <article class="book reveal" id="book-${esc(book.slug || "n" + i)}">
       ${book.slug ? `<a class="book-cover" href="/b/${esc(book.slug)}/" aria-label="${esc(book.title)} — বিস্তারিত">` : `<button class="book-cover" data-open="book" data-index="${i}" aria-label="${esc(book.title)} — বিস্তারিত">`}
-        ${coverMarkup(book)}${coverBadge(book)}${book.out ? '<span class="cover-out">স্টক আউট</span>' : ""}
+        ${coverMarkup(book)}${coverBadge(book)}${book.out ? '<span class="cover-out">স্টকে নেই</span>' : ""}
       ${book.slug ? "</a>" : "</button>"}
       <h3 class="book-title">${book.slug ? `<a href="/b/${esc(book.slug)}/">${esc(book.title)}</a>` : esc(book.title)}</h3>
       <p class="book-author">আরিফ খন্দকার</p>
@@ -1560,7 +1560,7 @@ function catalogAction(b) {
     const p = BOOKS.find((x) => nf(x.title) === name && canBuy(x));
     if (p) return `<button type="button" class="catalog-order catalog-buy" data-cart-add="${esc(p.slug)}">কার্টে যোগ করুন</button>`;
   }
-  if (b.out) return `<span class="catalog-order catalog-out">স্টক আউট</span>`;
+  if (b.out) return `<span class="catalog-order catalog-out">স্টকে নেই</span>`;
   return `<a href="#" class="catalog-order" data-wa="title" data-title="${esc(b.title)}">অর্ডার</a>`;
 }
 
@@ -1816,6 +1816,8 @@ const setSum = (st) => st.slugs.reduce((n, sl) => n + priceOf(bookBySlug(sl)), 0
 const cartSets = () => SETS.map((st) => ({ st, k: setCount(st) })).filter((x) => x.k > 0);
 const cartSetDiscount = () => cartSets().reduce((n, x) => n + x.k * (setSum(x.st) - x.st.price), 0);
 const cartFreeDelivery = () => cartSets().length > 0;
+const DELIVERY_FEE = 75; /* সব জায়গায় একই ডেলিভারি চার্জ */
+const trxOk = () => /^[A-Za-z0-9]{8,14}$/.test(String(cartForm.trx || "").replace(/\s/g, ""));
 const cartTotal = () => cart.reduce((n, x) => n + priceOf(bookBySlug(x.slug)) * x.qty, 0) - cartSetDiscount();
 
 let cartStep = "cart";
@@ -1899,14 +1901,15 @@ function cartOrderMessage() {
     "",
     ...cartSets().map((x) => `সেট: ${x.st.title} × ${toBn(x.k)} (ছাড় ধরে)`),
     `বইয়ের মোট দাম: ${taka(cartTotal())}`,
-    cartFreeDelivery() ? "ডেলিভারি: ফ্রি (সেট অফার); সাথে লেখকের অটোগ্রাফ ও হাতে লেখা চিঠি" : "ডেলিভারি খরচ: আলাদা (দয়া করে জানাবেন)",
+    `পেমেন্ট: ${cartFreeDelivery() ? "অর্ডার নিশ্চিতকরণ চার্জ (সেট অফার, বইয়ের দাম থেকে বাদ)" : "ডেলিভারি চার্জ"} ${taka(DELIVERY_FEE)} পরিশোধিত; বাকি ${taka(Math.max(0, cartTotal() - (cartFreeDelivery() ? DELIVERY_FEE : 0)))} বই হাতে পেয়ে দেবেন`,
+    ...(cartFreeDelivery() ? ["সাথে লেখকের অটোগ্রাফ ও হাতে লেখা চিঠি"] : []),
     "",
     `নাম: ${cartForm.name.trim()}`,
     `মোবাইল: ${cartForm.phone.trim()}`,
     `ঠিকানা: ${cartForm.address.trim()}`,
     `এলাকা: ${cartForm.area}`,
     `পেমেন্ট মাধ্যম: ${cartForm.method}`,
-    `লেনদেন আইডি (TrxID): ${cartForm.trx.trim() || "এখনো পেমেন্ট করিনি"}`,
+    `লেনদেন আইডি (TrxID): ${cartForm.trx.replace(/\s/g, "")}`,
     ...(cartForm.gift ? ["🎁 এটি উপহার হিসেবে পাঠানো হবে", `উপহার যাঁকে দেওয়া হচ্ছে: ${cartForm.giftTo.trim() || "(নাম দেননি)"}`, ...(cartForm.giftCard.trim() ? [`উপহারের কার্ডে লেখা বার্তা: ${cartForm.giftCard.trim()}`] : []), "দাম বইয়ের গায়ে/প্যাকেটে না রাখার অনুরোধ"] : []),
     ...(cartForm.signName.trim() ? [`অটোগ্রাফ যার নামে: ${cartForm.signName.trim()}`] : []),
     ...(cartForm.signMsg.trim() ? [`বইয়ে লিখে দেওয়ার বার্তা: ${cartForm.signMsg.trim()}`] : []),
@@ -1965,7 +1968,7 @@ function renderCart() {
       <p class="cart-signed-banner">${SIGNED_PEN}<span>প্রতিটি বই আসবে <strong>লেখকের নিজ হাতের অটোগ্রাফসহ</strong> — আপনার নামে, আপনার জন্য।</span></p>
       ${cartSetDiscount() ? `<p class="cart-setnote">🎁 ${cartSets().map((x) => esc(x.st.title)).join(", ")} — সেট ছাড় ${taka(cartSetDiscount())}। সাথে লেখকের অটোগ্রাফ, হাতে লেখা চিঠি ও ফ্রি ডেলিভারি।</p>` : ""}
       <p class="cart-total"><span>বইয়ের মোট দাম</span><strong>${taka(total)}</strong></p>
-      <p class="cart-note">${cartFreeDelivery() ? "সেট অফারে ডেলিভারি ফ্রি।" : "ডেলিভারি খরচ আলাদা। ঠিকানা অনুযায়ী অর্ডারের পর WhatsApp-এ জানানো হবে।"}</p>` + cartEbooksBlock();
+      <p class="cart-note">${cartFreeDelivery() ? `সেট অফারে ডেলিভারি ফ্রি; অর্ডার নিশ্চিত করতে ${taka(DELIVERY_FEE)} আগে পাঠাতে হবে, এটা বইয়ের দাম থেকে বাদ যাবে।` : `ডেলিভারি চার্জ ${taka(DELIVERY_FEE)} (সারা দেশে একই)। অর্ডার নিশ্চিত করতে এই ${taka(DELIVERY_FEE)} আগে পাঠাতে হবে।`}</p>` + cartEbooksBlock();
     actions.innerHTML =
       `<button class="btn btn-gold" data-cart-act="to-info">অর্ডারের তথ্য দিন →</button>` +
       `<button class="btn btn-outline-gold" data-close>আরও বই দেখুন</button>`;
@@ -2009,16 +2012,16 @@ function renderCart() {
         <p class="pay-label">${esc(PAY.methods.join(" · "))} — একই নম্বর</p>
         <p class="pay-number">${esc(PAY.number)}</p>
         <button type="button" class="btn btn-outline-gold pay-copy" data-cart-act="copy-num">নম্বর কপি করুন</button>
-        <p class="pay-hint">${esc(PAY.note)}।</p>
+        <p class="pay-hint">আগে <strong>${taka(DELIVERY_FEE)}</strong> পাঠান। ${esc(PAY.note)}। তারপর নিচে লেনদেন আইডি (TrxID) লিখুন।</p>
       </div>
       <div class="cart-form">
         <fieldset>
           <legend>কোন মাধ্যমে পাঠাবেন?</legend>
           ${PAY.methods.map((m) => `<label class="cart-radio"><input type="radio" name="cf-method" value="${m}"${cartForm.method === m ? " checked" : ""}> ${m}</label>`).join("")}
         </fieldset>
-        <label>লেনদেন আইডি (TrxID) <small>— টাকা পাঠানোর পর লিখুন</small><input id="cf-trx" autocapitalize="characters" value="${esc(cartForm.trx)}" placeholder="যেমন: 9AB3C4D5EF"></label>
+        <label>লেনদেন আইডি (TrxID) <small>— বাধ্যতামূলক, ${taka(DELIVERY_FEE)} পাঠানোর পর লিখুন</small><input id="cf-trx" required autocapitalize="characters" value="${esc(cartForm.trx)}" placeholder="যেমন: 9AB3C4D5EF"></label>
       </div>
-      <p class="cart-note">ডেলিভারি খরচ বইয়ের দামের সাথে যোগ হবে। এখনো টাকা না পাঠালেও অর্ডার পাঠাতে পারেন; মোট অঙ্ক আপনাকে জানিয়ে দেওয়া হবে।${SITE.orderFormKey ? " আপনার অর্ডারের তথ্য ইমেইলের মাধ্যমে লেখকের কাছে পৌঁছায়।" : ""}</p>`;
+      <p class="cart-note">ডেলিভারি চার্জ ${taka(DELIVERY_FEE)} পাঠিয়ে TrxID দিলেই আপনার অর্ডার নিশ্চিত হবে। বইয়ের বাকি দাম বই হাতে পেয়ে দেবেন।${SITE.orderFormKey ? " আপনার অর্ডারের তথ্য ইমেইলের মাধ্যমে লেখকের কাছে পৌঁছায়।" : ""}</p>`;
     actions.innerHTML =
       (SITE.orderFormKey
         ? `<button class="btn btn-gold" data-cart-act="send-site"${orderSending ? " disabled" : ""}>${orderSending ? "পাঠানো হচ্ছে…" : "অর্ডার পাঠান"}</button>` +
@@ -2060,6 +2063,10 @@ function cartAction(act, slug) {
     const done = () => toast("নম্বর কপি হয়েছে");
     const fb = () => { const t = document.createElement("textarea"); t.value = PAY.number; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (e) { toast(PAY.number); } t.remove(); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(PAY.number).then(done, fb); else fb();
+    return;
+  } else if ((act === "send-site" || act === "send") && cart.length && !trxOk()) {
+    toast(`আগে ${taka(DELIVERY_FEE)} পাঠিয়ে সঠিক লেনদেন আইডি (TrxID) লিখুন`);
+    const f = document.getElementById("cf-trx"); if (f) f.focus();
     return;
   } else if (act === "send-site") {
     if (!cart.length || orderSending || !SITE.orderFormKey) return;
