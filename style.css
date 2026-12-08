@@ -1949,3 +1949,12 @@ html.books-first .bj-brand{display:flex;flex-direction:column;align-items:center
   .site-nav .nav-buy a{font-size:22px;color:var(--gold-soft)}
   .site-nav .nav-buy:first-of-type{margin-top:14px;padding-top:14px;border-top:1px solid rgba(201,164,92,.22)}
 }
+
+.co-sum{margin:14px 0 8px;padding:12px 14px;border:1px solid rgba(127,127,127,.3);border-radius:12px;background:rgba(127,127,127,.06)}
+.co-sum h4{margin:0 0 8px;font-size:1.05rem;color:#1a1407}
+.co-sum p{display:flex;justify-content:space-between;gap:12px;margin:0;padding:8px 0;border-top:1px dashed rgba(127,127,127,.35);font-size:.98rem}
+.co-sum h4+p{border-top:1px solid rgba(127,127,127,.35)}
+.co-sum .co-total{font-weight:700;font-size:1.08rem}
+.co-sum .co-now{color:#8a5a00;font-weight:600}
+.co-sum .co-saving{margin-top:6px;border:0;padding:9px 12px;border-radius:8px;background:rgba(46,160,67,.14);color:#1f7a35;font-weight:600}
+.co-sum .co-save b{color:#1f7a35}
