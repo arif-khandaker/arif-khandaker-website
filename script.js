@@ -1328,9 +1328,9 @@ function renderBooks() {
   const b = BOOKS[0];
   featured.innerHTML = `
     <div class="reveal">
-      <button class="book-cover" data-open="book" data-index="0" aria-label="${esc(b.title)} — বিস্তারিত">
+      ${b.slug ? `<a class="book-cover" href="/b/${esc(b.slug)}/" aria-label="${esc(b.title)} — বিস্তারিত">` : `<button class="book-cover" data-open="book" data-index="0" aria-label="${esc(b.title)} — বিস্তারিত">`}
         ${coverMarkup(b)}${coverBadge(b)}
-      </button>
+      ${b.slug ? "</a>" : "</button>"}
     </div>
     <div class="reveal">
       <span class="featured-label">নির্বাচিত বই</span>
@@ -1355,9 +1355,9 @@ function renderBooks() {
     const i = n + 1;
     return `
     <article class="book reveal" id="book-${esc(book.slug || "n" + i)}">
-      <button class="book-cover" data-open="book" data-index="${i}" aria-label="${esc(book.title)} — বিস্তারিত">
+      ${book.slug ? `<a class="book-cover" href="/b/${esc(book.slug)}/" aria-label="${esc(book.title)} — বিস্তারিত">` : `<button class="book-cover" data-open="book" data-index="${i}" aria-label="${esc(book.title)} — বিস্তারিত">`}
         ${coverMarkup(book)}${coverBadge(book)}${book.out ? '<span class="cover-out">স্টক আউট</span>' : ""}
-      </button>
+      ${book.slug ? "</a>" : "</button>"}
       <p class="book-genre">${esc(book.genre)}</p>
       <h3 class="book-title">${esc(book.title)}</h3>
       <p class="book-meta">${[book.publisher, book.year].filter(isFilled).map(esc).concat(isFilled(book.price) ? [`<span class="price">${esc(book.price)}</span>`] : []).join(" · ")}</p>
@@ -1365,7 +1365,7 @@ function renderBooks() {
       <div class="book-actions">
         ${cartButton(i) || orderButton(i, "অর্ডার করুন")}
         ${sampleButton(i)}
-        <button class="btn btn-outline-gold" data-open="book" data-index="${i}">বিস্তারিত</button>
+        ${book.slug ? `<a class="btn btn-outline-gold" href="/b/${esc(book.slug)}/">বিস্তারিত</a>` : `<button class="btn btn-outline-gold" data-open="book" data-index="${i}">বিস্তারিত</button>`}
       </div>
       ${synopsisButton(i)}
     </article>`;
