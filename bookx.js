@@ -165,4 +165,22 @@
       $(".go", b).addEventListener("click", function () { if (!dp) return close(false); dp.prompt(); dp.userChoice.then(function () {}, function () {}); dp = null; close(true); });
     });
   })();
+
+  /* ---- রকমারির মতো নিচের বার: গিফট অর্ডার / অর্ডার করতে এগিয়ে যান ---- */
+  if (buyable && cur) {
+    var gs = document.createElement("style");
+    gs.textContent = ".gb{position:fixed;left:0;right:0;bottom:0;z-index:850;background:#fff;color:#111;box-shadow:0 -4px 18px rgba(0,0,0,.28);padding:10px 12px calc(10px + env(safe-area-inset-bottom));font-family:'AK Sans',sans-serif}.gb p{margin:0 0 9px;display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.4}.gb p b{color:#1f5fd1}.gb p i{font-style:normal;font-size:26px;line-height:1}.gb div{display:flex;gap:10px}.gb button{flex:1;min-height:46px;border-radius:6px;font:600 16px 'AK Sans',sans-serif;cursor:pointer}.gb .g1{flex:0 0 36%;background:#fff;color:#6b3fa0;border:2px solid #6b3fa0}.gb .g2{background:#1f5fd1;color:#fff;border:0}body.has-gb{padding-bottom:132px}body.has-gb .fl-s{bottom:150px}";
+    document.head.appendChild(gs);
+    var gb = document.createElement("div"); gb.className = "gb";
+    gb.innerHTML = '<p><i>🎁</i><span>প্রিয়জনকে উপহার দিতে <b>গিফট অর্ডার</b> ক্লিক করুন</span></p><div><button type="button" class="g1">গিফট অর্ডার</button><button type="button" class="g2">অর্ডার করতে এগিয়ে যান →</button></div>';
+    document.body.appendChild(gb); document.body.classList.add("has-gb");
+    var goCart = function (gift) {
+      var c = []; try { c = JSON.parse(localStorage.getItem("ak-cart-v1") || "[]"); if (!Array.isArray(c)) c = []; } catch (e) { c = []; }
+      if (!c.some(function (x) { return x && x.slug === cur; })) c.push({ slug: cur, qty: 1 });
+      try { localStorage.setItem("ak-cart-v1", JSON.stringify(c)); } catch (e) {}
+      location.href = "/?cart=1" + (gift ? "&gift=1" : "");
+    };
+    gb.querySelector(".g1").addEventListener("click", function () { goCart(true); });
+    gb.querySelector(".g2").addEventListener("click", function () { goCart(false); });
+  }
 })();

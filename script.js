@@ -1967,7 +1967,7 @@ function renderCart() {
       </ul>
       <p class="cart-signed-banner">${SIGNED_PEN}<span>প্রতিটি বই আসবে <strong>লেখকের নিজ হাতের অটোগ্রাফসহ</strong> — আপনার নামে, আপনার জন্য।</span></p>
       ${cartSetDiscount() ? `<p class="cart-setnote">🎁 ${cartSets().map((x) => esc(x.st.title)).join(", ")} — সেট ছাড় ${taka(cartSetDiscount())}। সাথে লেখকের অটোগ্রাফ, হাতে লেখা চিঠি ও ফ্রি ডেলিভারি।</p>` : ""}
-      <p class="cart-total"><span>বইয়ের মোট দাম</span><strong>${taka(total)}</strong></p>
+      ${checkoutSummary()}
       <p class="cart-note">${cartFreeDelivery() ? `সেট অফারে ডেলিভারি ফ্রি; অর্ডার নিশ্চিত করতে ${taka(DELIVERY_FEE)} আগে পাঠাতে হবে, এটা বইয়ের দাম থেকে বাদ যাবে।` : `ডেলিভারি চার্জ ${taka(DELIVERY_FEE)} (সারা দেশে একই)। অর্ডার নিশ্চিত করতে এই ${taka(DELIVERY_FEE)} আগে পাঠাতে হবে।`}</p>` + cartEbooksBlock();
     actions.innerHTML =
       `<button class="btn btn-gold" data-cart-act="to-info">অর্ডারের তথ্য দিন →</button>` +
@@ -2029,6 +2029,25 @@ function renderCart() {
         : `<button class="btn btn-gold" data-cart-act="send">${ICONS.whatsapp} WhatsApp-এ অর্ডার পাঠান</button>`) +
       `<button class="btn btn-outline-gold" data-cart-act="to-info">← তথ্য বদলান</button>`;
   }
+}
+
+/* চেকআউট সামারি (রকমারির মতো): সাবটোটাল, ডেলিভারি, মোট, এখন কত পাঠাতে হবে */
+function checkoutSummary() {
+  const sets = cartFreeDelivery();
+  const sub = cartTotal() + cartSetDiscount();
+  const disc = cartSetDiscount();
+  const fee = sets ? 0 : DELIVERY_FEE;
+  const payable = cartTotal() + fee;
+  const due = Math.max(0, cartTotal() - (sets ? DELIVERY_FEE : 0));
+  return `<div class="co-sum"><h4>চেকআউট সামারি</h4>
+    <p><span>বইয়ের দাম</span><b>${taka(sub)}</b></p>
+    ${disc ? `<p class="co-save"><span>সেট ছাড়</span><b>− ${taka(disc)}</b></p>` : ""}
+    <p><span>ডেলিভারি চার্জ</span><b>${sets ? "ফ্রি" : taka(DELIVERY_FEE)}</b></p>
+    <p class="co-total"><span>মোট পরিশোধযোগ্য</span><b>${taka(payable)}</b></p>
+    <p class="co-now"><span>অর্ডার নিশ্চিত করতে এখন পাঠাবেন</span><b>${taka(DELIVERY_FEE)}</b></p>
+    <p><span>বই হাতে পেয়ে দেবেন</span><b>${taka(due)}</b></p>
+    ${disc ? `<p class="co-saving"><span>আপনি সাশ্রয় করছেন</span><b>${taka(disc)}</b></p>` : ""}
+  </div>`;
 }
 
 function openCart() {
@@ -2377,7 +2396,7 @@ window.addEventListener("hashchange", openFromHash);
 
 setTimeout(openFromHash, 400);
 /* বইয়ের পাতা থেকে "কার্টে নিন" চাপলে /?cart=1 এ এসে কার্ট খোলে */
-if (/[?&]cart=1/.test(location.search)) setTimeout(() => { if (cartCount() > 0) { cartStep = "cart"; openCart(); } }, 700);
+if (/[?&]cart=1/.test(location.search)) setTimeout(() => { if (cartCount() > 0) { if (/[?&]gift=1/.test(location.search)) cartForm.gift = true; cartStep = "cart"; openCart(); } }, 700);
 
 const yearEl = $("#year");
 if (yearEl) yearEl.textContent = toBn(new Date().getFullYear());
