@@ -35,7 +35,7 @@ function desc(b) {
     const t = syn.replace(/\s+/g, " ").trim();
     return `${b.genre} · ` + (t.length > 120 ? t.slice(0, 117).replace(/\s+\S*$/, "") + "…" : t);
   }
-  return `${AUTHOR}-এর ${b.genre}${b.publisher ? " · " + b.publisher : ""}${b.price ? " · মূল্য " + b.price : ""}। ${b.ebook ? "ইবুক কিনুন।" : "লেখকের অটোগ্রাফ সহ, সরাসরি অর্ডার করুন।"}`;
+  return `${AUTHOR}-এর ${b.genre}${b.publisher ? " · " + b.publisher : ""}${b.price ? " · মূল্য " + b.price : ""}। ${b.ebook ? "ইবুক কিনুন।" : "লেখকের অটোগ্রাফসহ, সরাসরি অর্ডার করুন।"}`;
 }
 
 function related(b) {
@@ -170,7 +170,7 @@ ${b.cover ? `<img src="/${esc(b.cover)}" alt="${esc(b.title)} — প্রচ�
 <p class="kicker">${esc(b.genre)}${b.ebook ? " · ইবুক" : ""}</p>
 <h1>${esc(b.title)}</h1>
 <p class="by">${AUTHOR}</p>
-${!b.ebook && priceN > 0 ? '<p class="signed">✎ লেখকের অটোগ্রাফ সহ</p>' : ""}
+${!b.ebook && priceN > 0 ? '<p class="signed">✎ লেখকের অটোগ্রাফসহ</p>' : ""}
 <dl>${details.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
 <div class="actions">${cta}<button type="button" class="btn" id="copy">লিংক কপি করুন</button><a class="btn" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}" target="_blank" rel="noopener">ফেসবুকে শেয়ার</a></div>
 </div>

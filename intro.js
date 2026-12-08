@@ -88,7 +88,7 @@
       var price = canBuy(b) ? " · " + taka(priceOf(b)) : "";
       meta.innerHTML = "<strong></strong><span></span>";
       meta.firstChild.textContent = b.title;
-      meta.lastChild.textContent = (b.genre ? b.genre + " · " : "") + "লেখকের অটোগ্রাফ সহ" + price;
+      meta.lastChild.textContent = (b.genre ? b.genre + " · " : "") + "লেখকের অটোগ্রাফসহ" + price;
       meta.classList.remove("is-fade");
     }, prev < 0 ? 0 : 450);
     /* ওপরের লেখা আবার ধীরে ধীরে আসবে-যাবে */
