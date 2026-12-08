@@ -1932,4 +1932,6 @@ html.books-first .bj-brand{display:flex;flex-direction:column;align-items:center
 .book .book-stock.is-pre{color:#e0a63c}
 .book .book-stock.is-out{color:#e5736b}
 .book .book-price{font-size:24px;font-weight:700;color:var(--gold-soft);margin:0 0 2px;line-height:1.2}
-.book .book-meta{font-size:13px;margin-bottom:10px;flex-grow:0}
+.book .book-rate{display:flex;align-items:center;gap:6px;margin:0 0 4px;font-size:13px;color:var(--muted-dark)}
+.book .book-rate .stars{--fill:0%;font-size:16px;letter-spacing:1px;background:linear-gradient(90deg,#f5a623 var(--fill),#4a4a4a var(--fill));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.book .book-price{margin-bottom:12px}
