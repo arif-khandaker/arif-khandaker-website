@@ -1941,3 +1941,11 @@ html.books-first .bj-brand{display:flex;flex-direction:column;align-items:center
 .featured-book .book-stock{font-size:14px;font-weight:700;margin:0 0 4px;color:#5ec27a}
 .featured-book .book-stock.is-pre{color:#e0a63c}.featured-book .book-stock.is-out{color:#e5736b}
 .featured-book .book-price{font-size:28px;font-weight:700;color:var(--gold-soft);margin:0 0 14px;line-height:1.2}
+
+/* মেনুর শেষে: কৃষ্ণচূড়া ও বই জংশন থেকে বই কিনুন (শুধু ফোনের মেনুতে) */
+.site-nav .nav-buy{display:none}
+@media (max-width: 860px) {
+  .site-nav .nav-buy{display:block}
+  .site-nav .nav-buy a{font-size:22px;color:var(--gold-soft)}
+  .site-nav .nav-buy:first-of-type{margin-top:14px;padding-top:14px;border-top:1px solid rgba(201,164,92,.22)}
+}
