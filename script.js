@@ -1358,14 +1358,15 @@ function renderBooks() {
       ${book.slug ? `<a class="book-cover" href="/b/${esc(book.slug)}/" aria-label="${esc(book.title)} — বিস্তারিত">` : `<button class="book-cover" data-open="book" data-index="${i}" aria-label="${esc(book.title)} — বিস্তারিত">`}
         ${coverMarkup(book)}${coverBadge(book)}${book.out ? '<span class="cover-out">স্টক আউট</span>' : ""}
       ${book.slug ? "</a>" : "</button>"}
-      <p class="book-genre">${esc(book.genre)}</p>
-      <h3 class="book-title">${esc(book.title)}</h3>
-      <p class="book-meta">${[book.publisher, book.year].filter(isFilled).map(esc).concat(isFilled(book.price) ? [`<span class="price">${esc(book.price)}</span>`] : []).join(" · ")}</p>
+      <h3 class="book-title">${book.slug ? `<a href="/b/${esc(book.slug)}/">${esc(book.title)}</a>` : esc(book.title)}</h3>
+      <p class="book-author">আরিফ খন্দকার</p>
+      <p class="book-stock ${book.out ? "is-out" : book.preorder ? "is-pre" : "is-in"}">${book.out ? "স্টকে নেই" : book.preorder ? "প্রি অর্ডার চলছে" : "স্টকে আছে"}</p>
+      ${isFilled(book.price) ? `<p class="book-price">${esc(book.price)}</p>` : ""}
+      <p class="book-meta">${[book.publisher, book.year].filter(isFilled).map(esc).join(" · ")}</p>
       ${canBuy(book) ? signedBadge() : ""}
       <div class="book-actions">
         ${cartButton(i) || orderButton(i, "অর্ডার করুন")}
         ${sampleButton(i)}
-        ${book.slug ? `<a class="btn btn-outline-gold" href="/b/${esc(book.slug)}/">বিস্তারিত</a>` : `<button class="btn btn-outline-gold" data-open="book" data-index="${i}">বিস্তারিত</button>`}
       </div>
       ${synopsisButton(i)}
     </article>`;
