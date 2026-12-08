@@ -1264,6 +1264,8 @@ function renderContact() {
   if (emailReady) icons.push(`<a href="mailto:${esc(SITE.email)}" aria-label="ইমেইল" title="ইমেইল">${ICONS.email}</a>`);
   icons.push(`<a href="#" data-wa="general" aria-label="WhatsApp" title="WhatsApp">${ICONS.whatsapp}</a>`);
 
+  icons.push(`<a href="https://krishnochura.com/" target="_blank" rel="noopener" aria-label="কৃষ্ণচূড়া ওয়েবসাইট" title="কৃষ্ণচূড়া ওয়েবসাইট" class="site-ico"><img src="kc-icon.png" alt="" width="30" height="30"></a>`);
+  icons.push(`<a href="https://boijunction.com/" target="_blank" rel="noopener" aria-label="বই জংশন ওয়েবসাইট" title="বই জংশন ওয়েবসাইট" class="site-ico"><img src="bj-icon.png" alt="" width="30" height="30"></a>`);
   $$("[data-social]").forEach((el) => (el.innerHTML = icons.join("")));
 
   /* যোগাযোগ অংশে নামসহ সামাজিক মাধ্যমের বাক্স */

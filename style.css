@@ -1958,3 +1958,6 @@ html.books-first .bj-brand{display:flex;flex-direction:column;align-items:center
 .co-sum .co-now{color:#8a5a00;font-weight:600}
 .co-sum .co-saving{margin-top:6px;border:0;padding:9px 12px;border-radius:8px;background:rgba(46,160,67,.14);color:#1f7a35;font-weight:600}
 .co-sum .co-save b{color:#1f7a35}
+
+.social a.site-ico img{width:30px;height:30px;border-radius:50%;object-fit:cover;display:block}
+.social-dark{flex-wrap:wrap}
