@@ -177,6 +177,7 @@
     }
     if (!S.loaded) { root.innerHTML = '<p class="rv-none">রিভিউ আনা হচ্ছে…</p>'; return; }
     var st = stats();
+    try { if (window.akRate) window.akRate(st.avg, st.n); } catch (e) {}
     root.innerHTML = '<div class="rv-top">' + summaryHtml(st) + '<div class="rv-cta"><button class="btn gold" id="rv-write">' + (S.mine ? "আপনার রিভিউ" : "✎ রিভিউ লিখুন") + "</button>" + authHtml() + "</div></div>" + (S.msg ? '<p class="rv-ok">' + esc(S.msg) + "</p>" : "") + '<div id="rv-formbox">' + formHtml() + "</div>" + adminHtml() + '<div class="rv-list">' + listHtml(st) + "</div>";
     bind();
   }
