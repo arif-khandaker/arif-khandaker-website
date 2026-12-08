@@ -115,6 +115,8 @@
     relH.textContent = "লেখকের আরও বই"; relH.className = "wb";
     var old = relH.nextElementSibling; if (old && old.classList.contains("rel")) old.remove();
     var list = AKB.filter(function (b) { return !b[4] && b[0] !== cur && /\d|[০-৯]/.test(b[3]); });
+    var pv = function (t) { return +String(t).replace(/[০-৯]/g, function (c) { return "০১২৩৪৫৬৭৮৯".indexOf(c); }).replace(/[^\d]/g, "") || 0; };
+    list = list.map(function (b, k) { return [b, k]; }).sort(function (x, y) { return pv(y[0][3]) - pv(x[0][3]) || x[1] - y[1]; }).map(function (x) { return x[0]; });
     var wrap = document.createElement("div"), grid = document.createElement("div"); grid.className = "wg"; wrap.appendChild(grid);
     var shown = 0, step = 8;
     var more = document.createElement("button"); more.type = "button"; more.className = "wm"; more.textContent = "আরও বই দেখুন";
