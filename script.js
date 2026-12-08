@@ -1847,7 +1847,7 @@ function forgetBuyer() {
   buyerSaved = false;
 }
 
-const SIGNED_LINE = "লেখকের স্বাক্ষরসহ";
+const SIGNED_LINE = "লেখকের অটোগ্রাফসহ";
 const SIGNED_PEN = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`;
 const signedBadge = () => `<p class="signed-badge">${SIGNED_PEN}<span>${SIGNED_LINE}</span></p>`;
 
@@ -1908,7 +1908,7 @@ function cartOrderMessage() {
     `পেমেন্ট মাধ্যম: ${cartForm.method}`,
     `লেনদেন আইডি (TrxID): ${cartForm.trx.trim() || "এখনো পেমেন্ট করিনি"}`,
     ...(cartForm.gift ? ["🎁 এটি উপহার হিসেবে পাঠানো হবে", `উপহার যাঁকে দেওয়া হচ্ছে: ${cartForm.giftTo.trim() || "(নাম দেননি)"}`, ...(cartForm.giftCard.trim() ? [`উপহারের কার্ডে লেখা বার্তা: ${cartForm.giftCard.trim()}`] : []), "দাম বইয়ের গায়ে/প্যাকেটে না রাখার অনুরোধ"] : []),
-    ...(cartForm.signName.trim() ? [`স্বাক্ষর যার নামে: ${cartForm.signName.trim()}`] : []),
+    ...(cartForm.signName.trim() ? [`অটোগ্রাফ যার নামে: ${cartForm.signName.trim()}`] : []),
     ...(cartForm.signMsg.trim() ? [`বইয়ে লিখে দেওয়ার বার্তা: ${cartForm.signMsg.trim()}`] : []),
     ...(cartForm.note.trim() ? [`নোট: ${cartForm.note.trim()}`] : []),
   ].join("\n");
@@ -1962,7 +1962,7 @@ function renderCart() {
           </li>`;
         }).join("")}
       </ul>
-      <p class="cart-signed-banner">${SIGNED_PEN}<span>প্রতিটি বই আসবে <strong>লেখকের নিজ হাতের স্বাক্ষরসহ</strong> — আপনার নামে, আপনার জন্য।</span></p>
+      <p class="cart-signed-banner">${SIGNED_PEN}<span>প্রতিটি বই আসবে <strong>লেখকের নিজ হাতের অটোগ্রাফসহ</strong> — আপনার নামে, আপনার জন্য।</span></p>
       ${cartSetDiscount() ? `<p class="cart-setnote">🎁 ${cartSets().map((x) => esc(x.st.title)).join(", ")} — সেট ছাড় ${taka(cartSetDiscount())}। সাথে লেখকের অটোগ্রাফ, হাতে লেখা চিঠি ও ফ্রি ডেলিভারি।</p>` : ""}
       <p class="cart-total"><span>বইয়ের মোট দাম</span><strong>${taka(total)}</strong></p>
       <p class="cart-note">${cartFreeDelivery() ? "সেট অফারে ডেলিভারি ফ্রি।" : "ডেলিভারি খরচ আলাদা। ঠিকানা অনুযায়ী অর্ডারের পর WhatsApp-এ জানানো হবে।"}</p>` + cartEbooksBlock();
@@ -1987,11 +1987,11 @@ function renderCart() {
           <label class="cart-radio"><input type="checkbox" id="cf-gift"${cartForm.gift ? " checked" : ""}> হ্যাঁ, এটি কাউকে উপহার দিচ্ছি</label>
           ${cartForm.gift ? `<label>যাঁকে উপহার দিচ্ছেন তাঁর নাম<input id="cf-giftto" maxlength="80" value="${esc(cartForm.giftTo)}" placeholder="যেমন: সুমি আপু"></label>
           <label>উপহারের কার্ডে কী লিখব?<input id="cf-giftcard" maxlength="200" value="${esc(cartForm.giftCard)}" placeholder="যেমন: শুভ জন্মদিন, ভালো থেকো সবসময়"></label>
-          <p class="cart-note">ঠিকানা ও মোবাইল নম্বর <strong>যাঁকে উপহার পাঠাচ্ছেন তাঁর</strong> দিন। দাম প্যাকেটে লেখা থাকবে না, লেখকের স্বাক্ষরসহ সুন্দর করে পাঠানো হবে।</p>` : ""}
+          <p class="cart-note">ঠিকানা ও মোবাইল নম্বর <strong>যাঁকে উপহার পাঠাচ্ছেন তাঁর</strong> দিন। দাম প্যাকেটে লেখা থাকবে না, লেখকের অটোগ্রাফসহ সুন্দর করে পাঠানো হবে।</p>` : ""}
         </fieldset>
         <fieldset class="cart-sign">
-          <legend>✎ লেখকের স্বাক্ষর <small>— ঐচ্ছিক</small></legend>
-          <label>বইয়ে কার নামে স্বাক্ষর করে দেব?<input id="cf-signname" maxlength="80" value="${esc(cartForm.signName)}" placeholder="আপনার নাম, বা যাঁকে উপহার দিচ্ছেন তাঁর নাম"></label>
+          <legend>✎ লেখকের অটোগ্রাফ <small>— ঐচ্ছিক</small></legend>
+          <label>বইয়ে কার নামে অটোগ্রাফ দিয়ে দেব?<input id="cf-signname" maxlength="80" value="${esc(cartForm.signName)}" placeholder="আপনার নাম, বা যাঁকে উপহার দিচ্ছেন তাঁর নাম"></label>
           <label>বইয়ে বিশেষ কিছু লিখে দিতে চাইলে লিখুন<input id="cf-signmsg" maxlength="160" value="${esc(cartForm.signMsg)}" placeholder="যেমন: জন্মদিনের শুভেচ্ছা"></label>
         </fieldset>
         <label>কিছু জানাতে চান? (ঐচ্ছিক)<input id="cf-note" value="${esc(cartForm.note)}" placeholder="যেমন: অটোগ্রাফে কার নাম লিখবেন"></label>
