@@ -1298,7 +1298,8 @@ function renderTimeline() {
 /* ---------- রেন্ডার: বই ---------- */
 function coverMarkup(book) {
   if (book.cover) {
-    return `<img src="${esc(book.cover)}" alt="${esc(book.title)} — প্রচ্ছদ" loading="lazy">`;
+    const im = `<img src="${esc(book.cover)}" alt="${esc(book.title)} — প্রচ্ছদ" loading="lazy">`;
+    return /\.jpg$/i.test(book.cover) ? `<picture><source srcset="${esc(book.cover.replace(/\.jpg$/i, ".webp"))}" type="image/webp">${im}</picture>` : im;
   }
   return `
     <span class="cover-design" aria-hidden="true">
