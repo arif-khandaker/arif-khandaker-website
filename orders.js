@@ -31,4 +31,38 @@
       await fs.setDoc(fs.doc(db, "orderStatus", snap.ref), { status: "new", updatedAt: fs.serverTimestamp() });
     } catch (e) { /* চুপচাপ */ }
   };
+
+  window.akOrderStatus = async function (ref) {
+    var b = await backend(); if (!b) throw new Error("no-backend");
+    var d = await b.fs.getDoc(b.fs.doc(b.db, "orderStatus", ref));
+    if (!d.exists()) return null;
+    var x = d.data(); var t = x.updatedAt && x.updatedAt.toMillis ? x.updatedAt.toMillis() : 0;
+    return { status: x.status, updatedAt: t };
+  };
+
+  /* ---- অর্ডারের অবস্থা দেখার বক্স ---- */
+  var STEPS = [["new", "অর্ডার পেয়েছি"], ["paid", "পেমেন্ট নিশ্চিত"], ["packing", "প্যাক হচ্ছে"], ["shipped", "ডাকে গেছে"], ["delivered", "পৌঁছে গেছে"]];
+  var form = document.getElementById("trk-form"), out = document.getElementById("trk-out");
+  if (!form || !out) return;
+  var BN = "০১২৩৪৫৬৭৮৯";
+  function bn(s) { return String(s).replace(/\d/g, function (d) { return BN[d]; }); }
+  function norm(v) { return String(v || "").trim().toUpperCase().replace(/[০-৯]/g, function (d) { return BN.indexOf(d); }).replace(/[\s–—_]+/g, "-"); }
+  function show(r) {
+    if (r.status === "cancelled") { out.innerHTML = '<p class="trk-msg">এই অর্ডারটি বাতিল হয়েছে। কিছু জানতে চাইলে WhatsApp-এ লিখুন।</p>'; return; }
+    var idx = Math.max(0, STEPS.findIndex(function (s) { return s[0] === r.status; }));
+    var when = r.updatedAt ? " · " + bn(new Intl.DateTimeFormat("bn-BD", { day: "numeric", month: "long", hour: "numeric", minute: "2-digit", hour12: false }).format(new Date(r.updatedAt))) : "";
+    out.innerHTML = '<ol class="trk-steps">' + STEPS.map(function (s, i) { return '<li class="' + (i < idx ? "done" : i === idx ? "now" : "") + '"><i></i><span>' + s[1] + "</span></li>"; }).join("") + '</ol><p class="trk-msg">এখন: <b>' + STEPS[idx][1] + "</b>" + when + "</p>";
+  }
+  var busy = false;
+  form.addEventListener("submit", function (e) {
+    e.preventDefault(); if (busy) return;
+    var ref = norm(document.getElementById("trk-ref").value);
+    if (!REF_RE.test(ref)) { out.innerHTML = '<p class="trk-msg">অর্ডার নম্বরটা এভাবে হয়: <b>AK-২৬১২০৯-AB১২</b>। অর্ডারের পর পর্দায় বা ইমেইলে নম্বরটা পাবেন।</p>'; return; }
+    busy = true; out.innerHTML = '<p class="trk-msg">খোঁজা হচ্ছে…</p>';
+    window.akOrderStatus(ref).then(function (r) {
+      if (!r) out.innerHTML = '<p class="trk-msg">এই নম্বরে কোনো অর্ডার পাইনি। নম্বর ঠিক আছে কিনা দেখুন।</p>';
+      else show(r);
+    }).catch(function () { out.innerHTML = '<p class="trk-msg">এখন দেখা যাচ্ছে না। নেট দেখে একটু পরে আবার চেষ্টা করুন।</p>'; })
+      .then(function () { busy = false; });
+  });
 })();
