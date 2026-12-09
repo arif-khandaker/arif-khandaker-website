@@ -1841,6 +1841,7 @@ function doneScreen(d) {
       <p><span>${d.sets ? "নিশ্চিতকরণ চার্জ" : "ডেলিভারি চার্জ"} </span><b>${taka(DELIVERY_FEE)}</b></p>
       <p class="od-trx"><span>${esc(d.method)} · TrxID ${esc(d.trx)}</span></p>
       <p class="co-total"><span>বই হাতে পেয়ে দেবেন</span><b>${taka(d.due)}</b></p></div>
+    <p class="od-hint"><a class="od-trk" href="#track" data-close>অর্ডারের অবস্থা দেখুন →</a></p>
     <ol class="od-steps"><li>আপনার ${taka(DELIVERY_FEE)} পেমেন্ট আমি মিলিয়ে নেব।</li><li>${esc(d.name)}, আপনার মোবাইলে ফোন বা মেসেজ করে অর্ডার নিশ্চিত করা হবে।</li><li>ঢাকার ভেতরে ২৪ ঘণ্টায়, বাইরে ৪৮–৭২ ঘণ্টায় লেখকের অটোগ্রাফসহ বই পৌঁছাবে।</li></ol></div>`;
 }
 let orderSending = false;

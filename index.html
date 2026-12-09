@@ -70,7 +70,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=20261209o">
+  <link rel="stylesheet" href="style.css?v=20261209p">
   <style>
     @font-face{font-family:"AK Sans";src:url("ak-sans.woff?v=3") format("woff");font-weight:300 600;font-style:normal;font-display:swap}
     @font-face{font-family:"AK Serif";src:url("ak-serif.woff?v=3") format("woff");font-weight:400 500;font-style:normal;font-display:swap}
@@ -426,6 +426,18 @@
     </section>
 
     <!-- ================= যোগাযোগ ================= -->
+    <section id="track" class="section section-dark ak-track">
+      <div class="container">
+        <h2>আপনার অর্ডার এখন কোথায়?</h2>
+        <form id="trk-form" novalidate>
+          <label class="sr-only" for="trk-ref">অর্ডার নম্বর</label>
+          <input id="trk-ref" autocomplete="off" autocapitalize="characters" placeholder="অর্ডার নম্বর, যেমন AK-261209-AB12" maxlength="20">
+          <button type="submit" class="btn btn-gold">দেখুন</button>
+        </form>
+        <div id="trk-out" aria-live="polite"></div>
+      </div>
+    </section>
+
     <section id="contact" class="section">
       <div class="container contact-grid">
         <div class="contact-info">
@@ -622,13 +634,13 @@
     })();
   </script>
   <script src="sample-data.js?v=20261203dl"></script>
-  <script src="script.js?v=20261209o"></script><script src="pretag.js?v=20261209p"></script>
+  <script src="script.js?v=20261209p"></script><script src="pretag.js?v=20261209p"></script>
   <script src="hero-cycle.js?v=1"></script>
   <script src="reader.js?v=20261203dpl"></script>
   <script src="i18n.js?v=20261209a"></script>
   <script src="intro.js?v=20261209o"></script>
   <script src="firebase-config.js?v=20261031a"></script>
-  <script src="orders.js?v=20261031a"></script>
+  <script src="orders.js?v=20261209b"></script>
   <script src="notify.js?v=20261031a"></script>
   <script src="rk.js?v=20261209o"></script>
   <script src="nudge.js?v=1"></script>
