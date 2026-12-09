@@ -1644,6 +1644,7 @@ function openModal({ kicker = "", title = "", meta = "", bodyHtml = "", poem = f
 
 function closeModal() {
   if (modal.hidden) return;
+  orderDone = null;
   modal.classList.remove("open");
   document.body.classList.remove("no-scroll");
   setTimeout(() => { modal.hidden = true; }, 350);
@@ -1823,6 +1824,25 @@ const trxOk = () => /^[A-Za-z0-9]{8,14}$/.test(String(cartForm.trx || "").replac
 const cartTotal = () => cart.reduce((n, x) => n + priceOf(bookBySlug(x.slug)) * x.qty, 0) - cartSetDiscount();
 
 let cartStep = "cart";
+let orderDone = null; /* অর্ডার পাঠানোর পর স্থায়ী "অর্ডার পাওয়া গেছে" পর্দা */
+function makeOrderDone(ref, via) {
+  const sets = cartFreeDelivery(), total = cartTotal();
+  return { ref, via, total, due: Math.max(0, total - (sets ? DELIVERY_FEE : 0)), sets, name: cartForm.name.trim(), method: cartForm.method, trx: String(cartForm.trx || "").replace(/\s/g, ""), books: cart.map((x) => { const b = bookBySlug(x.slug); return `${b.title} × ${toBn(x.qty)}`; }) };
+}
+function doneScreen(d) {
+  const wa = d.via === "whatsapp";
+  return `<div class="od"><div class="od-tick">✓</div>
+    <h3>${wa ? "প্রায় শেষ! WhatsApp-এ বার্তাটা পাঠান" : "ধন্যবাদ, আপনার অর্ডার পাওয়া গেছে"}</h3>
+    ${wa ? `<p class="od-warn">WhatsApp-এ যাওয়া বার্তাটা পাঠিয়ে দিলেই অর্ডার আমার কাছে পৌঁছাবে।</p>` : ""}
+    <div class="od-ref"><span>অর্ডার নম্বর</span><strong id="od-ref">${esc(d.ref)}</strong><button type="button" class="od-copy" data-cart-act="copyref" data-slug="${esc(d.ref)}">কপি</button></div>
+    <p class="od-hint">এই নম্বরটা টুকে বা স্ক্রিনশট করে রাখুন।</p>
+    <ul class="od-list">${d.books.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+    <div class="co-sum"><p><span>বইয়ের মোট দাম</span><b>${taka(d.total)}</b></p>
+      <p><span>${d.sets ? "নিশ্চিতকরণ চার্জ" : "ডেলিভারি চার্জ"} </span><b>${taka(DELIVERY_FEE)}</b></p>
+      <p class="od-trx"><span>${esc(d.method)} · TrxID ${esc(d.trx)}</span></p>
+      <p class="co-total"><span>বই হাতে পেয়ে দেবেন</span><b>${taka(d.due)}</b></p></div>
+    <ol class="od-steps"><li>আপনার ${taka(DELIVERY_FEE)} পেমেন্ট আমি মিলিয়ে নেব।</li><li>${esc(d.name)}, আপনার মোবাইলে ফোন বা মেসেজ করে অর্ডার নিশ্চিত করা হবে।</li><li>ঢাকার ভেতরে ২৪ ঘণ্টায়, বাইরে ৪৮–৭২ ঘণ্টায় লেখকের অটোগ্রাফসহ বই পৌঁছাবে।</li></ol></div>`;
+}
 let orderSending = false;
 const cartForm = { name: "", phone: "", address: "", area: "ঢাকার ভেতরে", note: "", signName: "", signMsg: "", gift: false, giftTo: "", giftCard: "", method: PAY.methods[0], trx: "" };
 
@@ -1938,6 +1958,14 @@ function renderCart() {
   const meta = $("#modal-meta");
   const total = cartTotal();
 
+  if (orderDone) {
+    kicker.textContent = orderDone.via === "whatsapp" ? "অর্ডার" : "অর্ডার নিশ্চিত";
+    title.textContent = orderDone.via === "whatsapp" ? "WhatsApp-এ পাঠান" : "ধন্যবাদ!";
+    meta.textContent = "";
+    body.innerHTML = doneScreen(orderDone);
+    actions.innerHTML = `<button class="btn btn-gold" data-close>আরও বই দেখুন</button>`;
+    return;
+  }
   if (!cart.length) {
     kicker.textContent = "আপনার কার্ট";
     title.textContent = "কার্ট খালি";
@@ -2072,6 +2100,7 @@ function cartAction(act, slug) {
   else if (act === "rm" && row) cart = cart.filter((x) => x.slug !== slug);
   else if (act === "forget") { forgetBuyer(); toast("সংরক্ষিত তথ্য মুছে ফেলা হয়েছে"); }
   else if (act === "to-cart") cartStep = "cart";
+  else if (act === "copyref") { try { navigator.clipboard.writeText(slug); toast("অর্ডার নম্বর কপি হয়েছে"); } catch (e) { toast(slug); } return; }
   else if (act === "add-set") { const st = SETS.find((z) => z.id === slug); if (st) { st.slugs.forEach((sl) => { if (!cart.some((c) => c.slug === sl)) cart.push({ slug: sl, qty: 1 }); }); cartStep = "cart"; saveCart(); updateFab(); openCart(); return; } }
   else if (act === "to-info") { cartStep = "info"; if (window.akTrack) akTrack("begin_checkout", { currency: "BDT", value: cartTotal() }); }
   else if (act === "to-pay") {
@@ -2111,11 +2140,12 @@ function cartAction(act, slug) {
     }).then((r) => r.json()).then((j) => {
       orderSending = false;
       if (!j || !j.success) throw new Error("fail");
+      const dn = makeOrderDone(ref, "site");
       if (window.akSaveOrder) akSaveOrder(snap, "site");
       if (window.akTrack) akTrack("order_sent", { currency: "BDT", value: total, method: "site", items });
       cart = []; saveCart(); updateFab(); cartStep = "cart"; cartForm.signName = ""; cartForm.signMsg = ""; cartForm.gift = false; cartForm.giftTo = ""; cartForm.giftCard = "";
-      closeModal();
-      toast(`ধন্যবাদ! আপনার অর্ডার পৌঁছেছে। অর্ডার নম্বর: ${ref}`);
+      orderDone = dn; renderCart();
+      { const mb = $("#modal-body"); if (mb) mb.scrollTop = 0; }
     }).catch(() => {
       orderSending = false; renderCart();
       toast("অর্ডার পাঠানো যায়নি। নেট দেখে আবার চেষ্টা করুন, বা WhatsApp-এ পাঠান।");
@@ -2124,11 +2154,12 @@ function cartAction(act, slug) {
   } else if (act === "send") {
     if (!cart.length) return;
     if (openWhatsApp(cartOrderMessage())) {
-      if (window.akSaveOrder) akSaveOrder(cartSnap(newOrderRef()), "whatsapp");
+      const wref = newOrderRef(); const wdn = makeOrderDone(wref, "whatsapp");
+      if (window.akSaveOrder) akSaveOrder(cartSnap(wref), "whatsapp");
       if (window.akTrack) akTrack("order_sent", { currency: "BDT", value: cartTotal(), items: cart.map((x) => ({ item_id: x.slug, quantity: x.qty })) });
       cart = []; saveCart(); updateFab(); cartStep = "cart"; cartForm.signName = ""; cartForm.signMsg = ""; cartForm.gift = false; cartForm.giftTo = ""; cartForm.giftCard = "";
-      closeModal();
-      toast("ধন্যবাদ! WhatsApp-এ অর্ডার পাঠিয়ে দিন");
+      orderDone = wdn; renderCart();
+
     }
     return;
   }
