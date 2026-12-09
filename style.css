@@ -1961,3 +1961,11 @@ html.books-first .bj-brand{display:flex;flex-direction:column;align-items:center
 
 .social a.site-ico img{width:30px;height:30px;border-radius:50%;object-fit:cover;display:block}
 .social-dark{flex-wrap:wrap}
+
+.od{text-align:center}.od-tick{width:64px;height:64px;margin:4px auto 10px;border-radius:50%;background:#1f7a35;color:#fff;font-size:36px;line-height:64px}
+.od h3{margin:0 0 10px;font-size:1.35rem;color:#1a1407}.od-warn{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:#fff3cd;color:#664d03}
+.od-ref{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:8px 0 2px;padding:12px;border:1.5px dashed #b8923a;border-radius:12px;background:rgba(184,146,58,.1);color:#1a1407}
+.od-ref strong{font-size:1.35rem;letter-spacing:.5px}.od-copy{border:1px solid #1a1407;background:transparent;color:#1a1407;border-radius:8px;padding:5px 12px;font:inherit;cursor:pointer}
+.od-hint{margin:4px 0 12px;font-size:.9rem;opacity:.75}.od-list{list-style:none;margin:0 0 8px;padding:0;color:#1a1407;font-weight:600}.od .co-sum{text-align:left}
+.od-steps{text-align:left;margin:12px 0 4px;padding-left:22px;color:#1a1407;line-height:1.7}
+.od-trx{font-size:.85rem;opacity:.7}.od .co-sum b{white-space:nowrap}
